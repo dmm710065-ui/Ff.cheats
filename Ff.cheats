@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Official Community</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif;}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#0f172a,#1e293b,#0ea5e9,#1e293b);
+background-size:400% 400%;
+animation:bg 15s ease infinite;
+color:white;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:0;
+}
+
+.card{
+position:relative;
+z-index:2;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(15px);
+padding:40px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 0 50px rgba(0,0,0,0.6);
+width:90%;
+max-width:420px;
+animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(40px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+h1{
+font-size:26px;
+margin-bottom:10px;
+text-shadow:0 0 15px #00e5ff;
+}
+
+p{
+opacity:0.85;
+margin-bottom:20px;
+}
+
+.stats{
+display:flex;
+justify-content:space-around;
+margin-bottom:20px;
+}
+
+.stat{
+font-size:18px;
+}
+
+.btn{
+display:block;
+padding:14px;
+border-radius:15px;
+font-weight:bold;
+text-decoration:none;
+transition:0.3s;
+margin-top:10px;
+}
+
+.discord{
+background:#5865F2;
+color:white;
+}
+
+.discord:hover{
+transform:scale(1.07);
+box-shadow:0 0 25px rgba(88,101,242,0.9);
+}
+
+.floating{
+position:fixed;
+bottom:25px;
+right:25px;
+background:#5865F2;
+width:65px;
+height:65px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:26px;
+color:white;
+text-decoration:none;
+box-shadow:0 0 25px rgba(88,101,242,0.8);
+animation:pulse 3s infinite;
+z-index:3;
+}
+
+@keyframes pulse{
+0%{box-shadow:0 0 10px rgba(88,101,242,0.6);}
+50%{box-shadow:0 0 30px rgba(88,101,242,1);}
+100%{box-shadow:0 0 10px rgba(88,101,242,0.6);}
+}
+
+.modal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+display:flex;
+justify-content:center;
+align-items:center;
+visibility:hidden;
+opacity:0;
+transition:0.4s;
+z-index:4;
+}
+
+.modal.active{
+visibility:visible;
+opacity:1;
+}
+
+.modal-box{
+background:#1e293b;
+padding:30px;
+border-radius:20px;
+text-align:center;
+width:80%;
+max-width:300px;
+animation:fadeIn 0.5s ease;
+}
+
+.close{
+margin-top:15px;
+padding:10px;
+background:#ff4d4d;
+border:none;
+border-radius:10px;
+color:white;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="card">
+<h1>Official Community</h1>
+<p>Join for updates, events & exclusive access.</p>
+
+<div class="stats">
+<div class="stat"><span id="members">0</span><br>Members</div>
+<div class="stat"><span id="online">0</span><br>Online</div>
+</div>
+
+<a href="https://discord.gg/u9WJbkjRg" target="_blank" class="btn discord">
+Join Discord Server
+</a>
+
+</div>
+
+<a href="https://discord.gg/u9WJbkjRg" target="_blank" class="floating">
+💬
+</a>
+
+<div class="modal" id="popup">
+<div class="modal-box">
+<h3>Welcome!</h3>
+<p>Be part of our growing community.</p>
+<a href="https://discord.gg/u9WJbkjRg" target="_blank" class="btn discord">
+Join Now
+</a>
+<button class="close" onclick="closePopup()">Close</button>
+</div>
+</div>
+
+<script>
+// Popup once
+window.onload=function(){
+setTimeout(()=>{
+document.getElementById("popup").classList.add("active");
+},1500);
+}
+
+// Close popup
+function closePopup(){
+document.getElementById("popup").classList.remove("active");
+}
+
+// Animated Counter
+function animateValue(id,start,end,duration){
+let range=end-start;
+let current=start;
+let increment=end>start?1:-1;
+let stepTime=Math.abs(Math.floor(duration/range));
+let obj=document.getElementById(id);
+let timer=setInterval(()=>{
+current+=increment;
+obj.textContent=current;
+if(current==end) clearInterval(timer);
+},stepTime);
+}
+
+animateValue("members",0,1250,2000);
+animateValue("online",0,187,2000);
+
+// Particle Background
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+for(let i=0;i<80;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2,
+d:Math.random()*1
+});
+}
+
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="rgba(0,229,255,0.7)";
+ctx.beginPath();
+for(let i=0;i<particles.length;i++){
+let p=particles[i];
+ctx.moveTo(p.x,p.y);
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2,true);
+}
+ctx.fill();
+update();
+}
+
+function update(){
+for(let i=0;i<particles.length;i++){
+let p=particles[i];
+p.y+=p.d;
+if(p.y>canvas.height){
+particles[i]={x:Math.random()*canvas.width,y:0,r:p.r,d:p.d};
+}
+}
+}
+
+setInterval(draw,33);
+</script>
+
+</body>
+</html>
